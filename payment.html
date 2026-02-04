@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metode Pembayaran</title>
+    <link rel="stylesheet" href="style2.css">
+    <style>
+        .payment-form {
+            width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SELAMAT DATANG DI PERCETAKAN WINS </h1>
+        <nav>
+            <a href="halaman utama.html">Beranda</a>
+            <a href="produk.html">Produk</a>
+            <a href="kontak2.html">Kontak</a>
+        </nav>
+    </header>
+    <div class="payment-form">
+        <h2>Metode Pembayaran</h2>
+        <form action="#" method="post">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+                        <div class="form-group">
+                <label for="nama">Alamat:</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan alamat lengkap Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Masukkan alamat email Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="metode">Pilih Metode Pembayaran:</label>
+                <select id="metode" name="metode">
+                    <option value="kartu_kredit">Kartu Kredit</option>
+                    <option value="transfer_bank">Transfer Bank</option>
+                    <option value="e_wallet">E-Wallet (GoPay, OVO, Dana)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="nomor_kartu">Nomor Kartu Kredit:</label>
+                <input type="text" id="nomor_kartu" name="nomor_kartu" placeholder="Masukkan nomor kartu kredit" disabled>
+            </div>
+            <div class="form-group">
+                <label for="bank">Pilih Bank:</label>
+                <select id="bank" name="bank" disabled>
+                    <option value="bca">BCA</option>
+                    <option value="mandiri">Mandiri</option>
+                    <option value="bni">BNI</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit">Bayar Sekarang</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const metodePembayaran = document.getElementById('metode');
+        const nomorKartu = document.getElementById('nomor_kartu');
+        const bank = document.getElementById('bank');
+
+        metodePembayaran.addEventListener('change', function() {
+            if (this.value === 'kartu_kredit') {
+                nomorKartu.disabled = false;
+                bank.disabled = true;
+            } else if (this.value === 'transfer_bank') {
+                nomorKartu.disabled = true;
+                bank.disabled = false;
+            } else {
+                nomorKartu.disabled = true;
+                bank.disabled = true;
+            }
+        });
+    </script>
+     <footer>
+        <p>&copy; 2026 WINS </p>
+    </footer>
+</body>
+</html>
